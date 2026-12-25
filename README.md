@@ -1,3 +1,19 @@
+# micrograd contribution notes
+
+[Piyush Upadhyay](https://github.com/piyushu69) · Fork of [karpathy/micrograd](https://github.com/karpathy/micrograd)
+
+[Upstream PR #138](https://github.com/karpathy/micrograd/pull/138) · [Review the diff](https://github.com/karpathy/micrograd/pull/138/files) · [Read the regression test](https://github.com/piyushu69/micrograd/blob/fix/layer-iterator-input/test/test_nn.py)
+
+I reproduced a difference between passing a list and passing an iterator. With weights `[1, 2]` and inputs `[3, 4]`, two identical linear neurons returned `[11, 0]`. The first neuron consumed both inputs.
+
+My proposed fix shares only the required input values. Both neurons then return 11, the summed output has input gradients `[2, 4]`, and a trailing value remains available to the caller. All three tests passed locally.
+
+The proposed code lives on [`fix/layer-iterator-input`](https://github.com/piyushu69/micrograd/tree/fix/layer-iterator-input). I used Codex to help prepare and test this contribution.
+
+---
+
+**Original project README** · [karpathy/micrograd](https://github.com/karpathy/micrograd)
+
 
 # micrograd
 
